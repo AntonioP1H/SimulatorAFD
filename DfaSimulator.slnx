@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Dfa.Core/Dfa.Core.csproj" />
+  <Project Path="src/Dfa.App/Dfa.App.csproj" />
+  <Project Path="tests/Dfa.Tests/Dfa.Tests.csproj" />
+</Solution>

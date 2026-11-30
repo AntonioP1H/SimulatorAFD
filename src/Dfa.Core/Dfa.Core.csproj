@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Dfa.Core</AssemblyName>
+    <RootNamespace>Dfa.Core</RootNamespace>
+  </PropertyGroup>
+</Project>
