@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Dfa.App</AssemblyName>
+    <RootNamespace>Dfa.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../Dfa.Core/Dfa.Core.csproj" /></ItemGroup>
+  <ItemGroup><AvaloniaResource Include="**/*.axaml" /></ItemGroup>
+</Project>
