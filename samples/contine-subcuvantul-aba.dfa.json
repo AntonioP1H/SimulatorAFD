@@ -1,0 +1,124 @@
+{
+  "Automaton": {
+    "Name": "Conține subcuvântul aba",
+    "Description": "Cuvinte peste {a,b} care conțin aba.",
+    "InitialStateId": "q0",
+    "States": [
+      {
+        "Id": "q0",
+        "Name": "q0",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "q1",
+        "Name": "q1",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "q2",
+        "Name": "q2",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "q3",
+        "Name": "q3",
+        "IsFinal": true,
+        "FinalLabel": null
+      }
+    ],
+    "Alphabet": [
+      "a",
+      "b"
+    ],
+    "SymbolClasses": [],
+    "Transitions": [
+      {
+        "SourceId": "q0",
+        "Symbol": "a",
+        "DestinationId": "q1"
+      },
+      {
+        "SourceId": "q0",
+        "Symbol": "b",
+        "DestinationId": "q0"
+      },
+      {
+        "SourceId": "q1",
+        "Symbol": "a",
+        "DestinationId": "q1"
+      },
+      {
+        "SourceId": "q1",
+        "Symbol": "b",
+        "DestinationId": "q2"
+      },
+      {
+        "SourceId": "q2",
+        "Symbol": "a",
+        "DestinationId": "q3"
+      },
+      {
+        "SourceId": "q2",
+        "Symbol": "b",
+        "DestinationId": "q0"
+      },
+      {
+        "SourceId": "q3",
+        "Symbol": "a",
+        "DestinationId": "q3"
+      },
+      {
+        "SourceId": "q3",
+        "Symbol": "b",
+        "DestinationId": "q3"
+      }
+    ]
+  },
+  "Layout": {
+    "q0": {
+      "X": 90,
+      "Y": 75,
+      "Description": "Nu am recunoscut un prefix din aba."
+    },
+    "q1": {
+      "X": 235,
+      "Y": 75,
+      "Description": "Am recunoscut a."
+    },
+    "q2": {
+      "X": 380,
+      "Y": 75,
+      "Description": "Am recunoscut ab."
+    },
+    "q3": {
+      "X": 525,
+      "Y": 75,
+      "Description": "Subcuvântul aba a fost găsit."
+    }
+  },
+  "BatchTests": [
+    {
+      "Input": "aba",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "babab",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "abba",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "bbb",
+      "ExpectedAccepted": false,
+      "Note": null
+    }
+  ]
+}

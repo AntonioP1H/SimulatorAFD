@@ -1,0 +1,87 @@
+{
+  "Automaton": {
+    "Name": "Număr par de a",
+    "Description": "Cuvinte peste {a,b} cu număr par de a.",
+    "InitialStateId": "q0",
+    "States": [
+      {
+        "Id": "q0",
+        "Name": "q0",
+        "IsFinal": true,
+        "FinalLabel": null
+      },
+      {
+        "Id": "q1",
+        "Name": "q1",
+        "IsFinal": false,
+        "FinalLabel": null
+      }
+    ],
+    "Alphabet": [
+      "a",
+      "b"
+    ],
+    "SymbolClasses": [],
+    "Transitions": [
+      {
+        "SourceId": "q0",
+        "Symbol": "a",
+        "DestinationId": "q1"
+      },
+      {
+        "SourceId": "q0",
+        "Symbol": "b",
+        "DestinationId": "q0"
+      },
+      {
+        "SourceId": "q1",
+        "Symbol": "a",
+        "DestinationId": "q0"
+      },
+      {
+        "SourceId": "q1",
+        "Symbol": "b",
+        "DestinationId": "q1"
+      }
+    ]
+  },
+  "Layout": {
+    "q0": {
+      "X": 90,
+      "Y": 75,
+      "Description": "Am citit un număr par de a."
+    },
+    "q1": {
+      "X": 235,
+      "Y": 75,
+      "Description": "Am citit un număr impar de a."
+    }
+  },
+  "BatchTests": [
+    {
+      "Input": "",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "bb",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "abba",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "a",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "bab",
+      "ExpectedAccepted": false,
+      "Note": null
+    }
+  ]
+}

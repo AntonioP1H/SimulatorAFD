@@ -1,0 +1,108 @@
+{
+  "Automaton": {
+    "Name": "Lungime multiplu de 3",
+    "Description": "Cuvinte peste {a,b} cu lungimea multiplu de 3.",
+    "InitialStateId": "q0",
+    "States": [
+      {
+        "Id": "q0",
+        "Name": "q0",
+        "IsFinal": true,
+        "FinalLabel": null
+      },
+      {
+        "Id": "q1",
+        "Name": "q1",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "q2",
+        "Name": "q2",
+        "IsFinal": false,
+        "FinalLabel": null
+      }
+    ],
+    "Alphabet": [
+      "a",
+      "b"
+    ],
+    "SymbolClasses": [],
+    "Transitions": [
+      {
+        "SourceId": "q0",
+        "Symbol": "a",
+        "DestinationId": "q1"
+      },
+      {
+        "SourceId": "q0",
+        "Symbol": "b",
+        "DestinationId": "q1"
+      },
+      {
+        "SourceId": "q1",
+        "Symbol": "a",
+        "DestinationId": "q2"
+      },
+      {
+        "SourceId": "q1",
+        "Symbol": "b",
+        "DestinationId": "q2"
+      },
+      {
+        "SourceId": "q2",
+        "Symbol": "a",
+        "DestinationId": "q0"
+      },
+      {
+        "SourceId": "q2",
+        "Symbol": "b",
+        "DestinationId": "q0"
+      }
+    ]
+  },
+  "Layout": {
+    "q0": {
+      "X": 90,
+      "Y": 75,
+      "Description": "Lungimea citită este 0 modulo 3."
+    },
+    "q1": {
+      "X": 235,
+      "Y": 75,
+      "Description": "Lungimea citită este 1 modulo 3."
+    },
+    "q2": {
+      "X": 380,
+      "Y": 75,
+      "Description": "Lungimea citită este 2 modulo 3."
+    }
+  },
+  "BatchTests": [
+    {
+      "Input": "",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "aba",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "bbbaaa",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "a",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "ab",
+      "ExpectedAccepted": false,
+      "Note": null
+    }
+  ]
+}

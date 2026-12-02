@@ -1,0 +1,250 @@
+{
+  "Automaton": {
+    "Name": "A3 · Mini-lexer identificatori și numere",
+    "Description": "Identificatori, numere întregi semnate și numere zecimale semnate.",
+    "InitialStateId": "q0",
+    "States": [
+      {
+        "Id": "q0",
+        "Name": "q0",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qSign",
+        "Name": "qSign",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qInt",
+        "Name": "qInt",
+        "IsFinal": true,
+        "FinalLabel": "Număr întreg"
+      },
+      {
+        "Id": "qDot",
+        "Name": "qDot",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qDecimal",
+        "Name": "qDecimal",
+        "IsFinal": true,
+        "FinalLabel": "Număr zecimal"
+      },
+      {
+        "Id": "qId",
+        "Name": "qId",
+        "IsFinal": true,
+        "FinalLabel": "Identificator"
+      }
+    ],
+    "Alphabet": [
+      "LETTER",
+      "DIGIT",
+      "UNDERSCORE",
+      "SIGN",
+      "DOT"
+    ],
+    "SymbolClasses": [
+      {
+        "Name": "LETTER",
+        "Characters": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+      },
+      {
+        "Name": "DIGIT",
+        "Characters": "0123456789"
+      },
+      {
+        "Name": "UNDERSCORE",
+        "Characters": "_"
+      },
+      {
+        "Name": "SIGN",
+        "Characters": "+-"
+      },
+      {
+        "Name": "DOT",
+        "Characters": "."
+      }
+    ],
+    "Transitions": [
+      {
+        "SourceId": "q0",
+        "Symbol": "LETTER",
+        "DestinationId": "qId"
+      },
+      {
+        "SourceId": "q0",
+        "Symbol": "UNDERSCORE",
+        "DestinationId": "qId"
+      },
+      {
+        "SourceId": "q0",
+        "Symbol": "SIGN",
+        "DestinationId": "qSign"
+      },
+      {
+        "SourceId": "q0",
+        "Symbol": "DIGIT",
+        "DestinationId": "qInt"
+      },
+      {
+        "SourceId": "qSign",
+        "Symbol": "DIGIT",
+        "DestinationId": "qInt"
+      },
+      {
+        "SourceId": "qInt",
+        "Symbol": "DIGIT",
+        "DestinationId": "qInt"
+      },
+      {
+        "SourceId": "qInt",
+        "Symbol": "DOT",
+        "DestinationId": "qDot"
+      },
+      {
+        "SourceId": "qDot",
+        "Symbol": "DIGIT",
+        "DestinationId": "qDecimal"
+      },
+      {
+        "SourceId": "qDecimal",
+        "Symbol": "DIGIT",
+        "DestinationId": "qDecimal"
+      },
+      {
+        "SourceId": "qId",
+        "Symbol": "LETTER",
+        "DestinationId": "qId"
+      },
+      {
+        "SourceId": "qId",
+        "Symbol": "DIGIT",
+        "DestinationId": "qId"
+      },
+      {
+        "SourceId": "qId",
+        "Symbol": "UNDERSCORE",
+        "DestinationId": "qId"
+      }
+    ]
+  },
+  "Layout": {
+    "q0": {
+      "X": 90,
+      "Y": 75,
+      "Description": "Aștept identificator sau număr."
+    },
+    "qSign": {
+      "X": 235,
+      "Y": 75,
+      "Description": "Am citit semnul; urmează o cifră."
+    },
+    "qInt": {
+      "X": 380,
+      "Y": 75,
+      "Description": "Am citit una sau mai multe cifre."
+    },
+    "qDot": {
+      "X": 525,
+      "Y": 75,
+      "Description": "Am citit punctul; mai este necesară o cifră."
+    },
+    "qDecimal": {
+      "X": 90,
+      "Y": 220,
+      "Description": "Am citit cifre după punct."
+    },
+    "qId": {
+      "X": 235,
+      "Y": 220,
+      "Description": "Am citit identificator; pot urma litere, cifre sau underscore."
+    }
+  },
+  "BatchTests": [
+    {
+      "Input": "_x1",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "suma",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "valoare_2",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "42",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "-7",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "3.14",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "-0.5",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "1x",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "3.",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "-",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": ".5",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "1.2.3",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "9_abc",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "+",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "--1",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "a b",
+      "ExpectedAccepted": false,
+      "Note": null
+    }
+  ]
+}

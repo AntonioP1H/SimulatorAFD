@@ -1,0 +1,380 @@
+{
+  "Automaton": {
+    "Name": "A1 · Validator numere de înmatriculare",
+    "Description": "Format simplificat: B + 2/3 cifre sau cod de două litere + 2 cifre, apoi spațiu și trei litere A–Z.",
+    "InitialStateId": "q0",
+    "States": [
+      {
+        "Id": "q0",
+        "Name": "q0",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qB",
+        "Name": "qB",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qCounty1",
+        "Name": "qCounty1",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qCounty2",
+        "Name": "qCounty2",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qB0",
+        "Name": "qB0",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qB1",
+        "Name": "qB1",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qB2",
+        "Name": "qB2",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qB3",
+        "Name": "qB3",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qC0",
+        "Name": "qC0",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qC1",
+        "Name": "qC1",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qC2",
+        "Name": "qC2",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qL1",
+        "Name": "qL1",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qL2",
+        "Name": "qL2",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qL3",
+        "Name": "qL3",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "qL4",
+        "Name": "qL4",
+        "IsFinal": true,
+        "FinalLabel": "Număr de înmatriculare valid"
+      }
+    ],
+    "Alphabet": [
+      "B",
+      "LETTER_NOT_B",
+      "LETTER",
+      "DIGIT",
+      "SPACE"
+    ],
+    "SymbolClasses": [
+      {
+        "Name": "LETTER_NOT_B",
+        "Characters": "ACDEFGHIJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "Name": "LETTER",
+        "Characters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+      },
+      {
+        "Name": "DIGIT",
+        "Characters": "0123456789"
+      },
+      {
+        "Name": "SPACE",
+        "Characters": " "
+      }
+    ],
+    "Transitions": [
+      {
+        "SourceId": "q0",
+        "Symbol": "B",
+        "DestinationId": "qB"
+      },
+      {
+        "SourceId": "q0",
+        "Symbol": "LETTER_NOT_B",
+        "DestinationId": "qCounty1"
+      },
+      {
+        "SourceId": "qB",
+        "Symbol": "SPACE",
+        "DestinationId": "qB0"
+      },
+      {
+        "SourceId": "qCounty1",
+        "Symbol": "LETTER",
+        "DestinationId": "qCounty2"
+      },
+      {
+        "SourceId": "qCounty2",
+        "Symbol": "SPACE",
+        "DestinationId": "qC0"
+      },
+      {
+        "SourceId": "qB0",
+        "Symbol": "DIGIT",
+        "DestinationId": "qB1"
+      },
+      {
+        "SourceId": "qB1",
+        "Symbol": "DIGIT",
+        "DestinationId": "qB2"
+      },
+      {
+        "SourceId": "qB2",
+        "Symbol": "DIGIT",
+        "DestinationId": "qB3"
+      },
+      {
+        "SourceId": "qB2",
+        "Symbol": "SPACE",
+        "DestinationId": "qL1"
+      },
+      {
+        "SourceId": "qB3",
+        "Symbol": "SPACE",
+        "DestinationId": "qL1"
+      },
+      {
+        "SourceId": "qC0",
+        "Symbol": "DIGIT",
+        "DestinationId": "qC1"
+      },
+      {
+        "SourceId": "qC1",
+        "Symbol": "DIGIT",
+        "DestinationId": "qC2"
+      },
+      {
+        "SourceId": "qC2",
+        "Symbol": "SPACE",
+        "DestinationId": "qL1"
+      },
+      {
+        "SourceId": "qL1",
+        "Symbol": "LETTER",
+        "DestinationId": "qL2"
+      },
+      {
+        "SourceId": "qL2",
+        "Symbol": "LETTER",
+        "DestinationId": "qL3"
+      },
+      {
+        "SourceId": "qL3",
+        "Symbol": "LETTER",
+        "DestinationId": "qL4"
+      }
+    ]
+  },
+  "Layout": {
+    "q0": {
+      "X": 90,
+      "Y": 75,
+      "Description": "Aștept codul de județ: B sau două litere."
+    },
+    "qB": {
+      "X": 235,
+      "Y": 75,
+      "Description": "Am citit B; urmează spațiul."
+    },
+    "qCounty1": {
+      "X": 380,
+      "Y": 75,
+      "Description": "Am citit prima literă a codului de județ."
+    },
+    "qCounty2": {
+      "X": 525,
+      "Y": 75,
+      "Description": "Am citit două litere; urmează spațiul."
+    },
+    "qB0": {
+      "X": 90,
+      "Y": 220,
+      "Description": "După B și spațiu, aștept 2 sau 3 cifre."
+    },
+    "qB1": {
+      "X": 235,
+      "Y": 220,
+      "Description": "Am citit prima cifră pentru București."
+    },
+    "qB2": {
+      "X": 380,
+      "Y": 220,
+      "Description": "Am citit două cifre; pot continua cu a treia sau spațiu."
+    },
+    "qB3": {
+      "X": 525,
+      "Y": 220,
+      "Description": "Am citit trei cifre; urmează spațiul."
+    },
+    "qC0": {
+      "X": 90,
+      "Y": 365,
+      "Description": "După codul de județ, aștept două cifre."
+    },
+    "qC1": {
+      "X": 235,
+      "Y": 365,
+      "Description": "Am citit prima cifră."
+    },
+    "qC2": {
+      "X": 380,
+      "Y": 365,
+      "Description": "Am citit două cifre; urmează spațiul."
+    },
+    "qL1": {
+      "X": 525,
+      "Y": 365,
+      "Description": "Aștept prima literă finală."
+    },
+    "qL2": {
+      "X": 90,
+      "Y": 510,
+      "Description": "Am citit o literă finală; mai aștept două."
+    },
+    "qL3": {
+      "X": 235,
+      "Y": 510,
+      "Description": "Am citit două litere finale; mai aștept una."
+    },
+    "qL4": {
+      "X": 380,
+      "Y": 510,
+      "Description": "Am citit exact trei litere; formatul este complet."
+    }
+  },
+  "BatchTests": [
+    {
+      "Input": "B 123 ABC",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "B 12 ABC",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "CJ 12 ABC",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "IS 07 XYZ",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "AG 99 ABC",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "B 1 ABC",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "B 1234 ABC",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "B123ABC",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "CJ 123 ABC",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "CJ 12 AB",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "CJ 12 ABCD",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "CJ 12 abc",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "B 12 AB1",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "CJ 1A ABC",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "CJ 12  ABC",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "AB 00 AAA",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "TM 45 XYZ",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "NT 10 QWE",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "1J 12 ABC",
+      "ExpectedAccepted": false,
+      "Note": null
+    }
+  ]
+}

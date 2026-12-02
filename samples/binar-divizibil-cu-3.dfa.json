@@ -1,0 +1,113 @@
+{
+  "Automaton": {
+    "Name": "Binar divizibil cu 3",
+    "Description": "Numere binare divizibile cu 3.",
+    "InitialStateId": "r0",
+    "States": [
+      {
+        "Id": "r0",
+        "Name": "r0",
+        "IsFinal": true,
+        "FinalLabel": null
+      },
+      {
+        "Id": "r1",
+        "Name": "r1",
+        "IsFinal": false,
+        "FinalLabel": null
+      },
+      {
+        "Id": "r2",
+        "Name": "r2",
+        "IsFinal": false,
+        "FinalLabel": null
+      }
+    ],
+    "Alphabet": [
+      "0",
+      "1"
+    ],
+    "SymbolClasses": [],
+    "Transitions": [
+      {
+        "SourceId": "r0",
+        "Symbol": "0",
+        "DestinationId": "r0"
+      },
+      {
+        "SourceId": "r0",
+        "Symbol": "1",
+        "DestinationId": "r1"
+      },
+      {
+        "SourceId": "r1",
+        "Symbol": "0",
+        "DestinationId": "r2"
+      },
+      {
+        "SourceId": "r1",
+        "Symbol": "1",
+        "DestinationId": "r0"
+      },
+      {
+        "SourceId": "r2",
+        "Symbol": "0",
+        "DestinationId": "r1"
+      },
+      {
+        "SourceId": "r2",
+        "Symbol": "1",
+        "DestinationId": "r2"
+      }
+    ]
+  },
+  "Layout": {
+    "r0": {
+      "X": 90,
+      "Y": 75,
+      "Description": "Restul este 0 modulo 3."
+    },
+    "r1": {
+      "X": 235,
+      "Y": 75,
+      "Description": "Restul este 1 modulo 3."
+    },
+    "r2": {
+      "X": 380,
+      "Y": 75,
+      "Description": "Restul este 2 modulo 3."
+    }
+  },
+  "BatchTests": [
+    {
+      "Input": "0",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "11",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "110",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "1001",
+      "ExpectedAccepted": true,
+      "Note": null
+    },
+    {
+      "Input": "1",
+      "ExpectedAccepted": false,
+      "Note": null
+    },
+    {
+      "Input": "10",
+      "ExpectedAccepted": false,
+      "Note": null
+    }
+  ]
+}
